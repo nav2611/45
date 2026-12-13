@@ -1,79 +1,41 @@
-# STARK AI Ultimate Edition
+# EDITH AI 2.0 — Browser Companion
 
-A Python-free, browser-based JARVIS + FRIDAY assistant.
+Python-free, browser-based personal assistant with JARVIS and FRIDAY voice/personality modes, rebranded as EDITH.
 
-## What is included
-- JARVIS / FRIDAY personality switch and best-effort browser voice selection.
-- Optional wake words: "Hey JARVIS" and "Hey FRIDAY" using Web Speech API.
-- Chat UI, local browser memory, notes, reminders, timers, date/time, weather.
-- Open web searches and URLs.
-- Cloud AI through a Cloudflare Worker; API key stays server-side.
+## Included
+- EDITH glass-style dashboard.
+- JARVIS and FRIDAY assistant modes and wake phrases.
+- Browser voice input/output (browser support and available voices vary).
+- Chrome companion extension for tab navigation and page media controls.
+- Browser-local memory, notes, reminders, timers, weather and time.
+- Cloudflare Worker for cloud AI; keep your API key in Worker Secrets.
+- Google Calendar bridge in the extension (requires Google OAuth setup).
 
-## Requirements
-- Desktop Chrome or Edge recommended.
-- Microphone permission and internet for speech recognition / cloud AI.
-- A Cloudflare account and an OpenAI API key for intelligent cloud chat. API usage is billed separately from ChatGPT subscriptions.
-- GitHub account for GitHub Pages.
+## Deploy dashboard to GitHub Pages
+1. Upload the contents of this folder to the root of your GitHub repository.
+2. GitHub repository → Settings → Pages.
+3. Choose **Deploy from a branch**, branch `main`, folder `/(root)`.
+4. Open the Pages URL after the deployment completes.
 
-## 1. Publish the website on GitHub
-1. Create a **public** repository named `STARK-AI`.
-2. Upload all files from this project, keeping the `cloudflare` folder and the website files (`index.html`, `style.css`, `app.js`) at the repository root.
-3. In the repository, open **Settings → Pages**.
-4. Under Build and deployment choose **Deploy from a branch**.
-5. Select branch `main`, folder `/(root)`, and Save.
-6. Wait for the Pages URL to appear, usually `https://YOUR-USERNAME.github.io/STARK-AI/`.
+## Install Chrome companion
+1. Extract this project folder on your computer.
+2. In Chrome open `chrome://extensions`.
+3. Enable Developer mode.
+4. Click **Load unpacked** and select the `chrome-extension` folder.
+5. Copy the extension ID and enter it in the EDITH dashboard's Chrome Connection section.
+6. Use the dashboard's Connect extension button.
 
-## 2. Deploy the secure AI backend
-1. Sign in at https://dash.cloudflare.com/ and open **Workers & Pages**.
-2. Create a Worker (for example `stark-ai-api`).
-3. Paste the contents of `cloudflare/worker.js` into its editor and deploy.
-4. Open the Worker **Settings → Variables and Secrets**.
-5. Add a secret named `OPENAI_API_KEY` with your API key. Never put this key in GitHub.
-6. Optionally add a variable `OPENAI_MODEL` with a model available to your API account (default in this project is `gpt-5.5`).
-7. Copy the Worker URL, e.g. `https://stark-ai-api.YOUR-SUBDOMAIN.workers.dev`.
+## Cloud AI
+1. Deploy `cloudflare/worker.js` as a Cloudflare Worker.
+2. Add `OPENAI_API_KEY` as a Worker Secret (never commit it to GitHub).
+3. Optionally set `OPENAI_MODEL` to a model available to your API account.
+4. Copy the deployed Worker URL (for example `https://edith-ai.<your-subdomain>.workers.dev`).
+5. Open the dashboard, paste the URL into **CLOUD AI CONNECTION**, click **Save Cloud AI URL**, then **Test Cloud AI connection**.
+6. Send a chat message. API usage is billed separately from ChatGPT subscriptions.
 
-## 3. Connect the dashboard to the Worker
-1. Open your GitHub Pages STARK AI site.
-2. Press F12 → Console.
-3. Run: `localStorage.setItem('stark_worker_url','https://YOUR-WORKER-URL')`
-4. Refresh the page. (Replace the example with your actual Worker URL.)
-
-## Voice and wake word notes
-- Click **Start listening** and allow microphone access.
-- Say "Hey JARVIS" or "Hey FRIDAY", followed by your command.
-- Recognition support and continuous listening vary by browser/device; some browsers use a remote speech service.
-- The tab must remain open and active enough for the browser to keep microphone recognition running. This is not a true always-on OS wake-word service.
-- Voice selection is best effort based on voices installed in the browser/Windows. Exact male/female voice or accent cannot be guaranteed.
-
-## Important limitations
-- GitHub Pages is a static host. It cannot run a Windows background service or control arbitrary PC apps.
-- Reminders and timers run in the open page; browser storage is local to that browser/device.
-- PC automation, Windows startup launch, notifications while closed, and secure multi-device memory require a separate desktop app/backend and explicit permissions.
-- Weather uses browser geolocation and Open-Meteo.
-- Do not commit API keys, passwords, or private data to this public repository.
-
-## Keyboard shortcut
-Alt + S starts voice listening.
-
-
-## Chrome companion extension (tabs and media controls)
-1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-2. Click **Load unpacked** and select this project's `chrome-extension` folder.
-3. Copy the extension ID shown on its card.
-4. Open your STARK Pages site, paste the ID into **Chrome Connection**, and click **Connect extension**.
-5. Try: "switch tab", "open YouTube", "stop video", "resume video", "volume 30", "close this tab".
-
-The extension only controls the active tab when you issue a command. Media controls target standard HTML audio/video players; some protected/embedded players may block control. Volume changes the active page's media element, not Windows master volume.
-
-## Google Calendar setup
-1. In Google Cloud Console create/select a project and enable **Google Calendar API**.
-2. Configure the OAuth consent screen and add your Google account as a test user if the app is in testing.
-3. Create an OAuth client ID of type **Chrome Extension**; enter the extension ID from `chrome://extensions`.
-4. Replace `YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com` in `chrome-extension/manifest.json` with that client ID.
-5. Reload the unpacked extension at `chrome://extensions`.
-6. In STARK click **Google Calendar** and approve read-only calendar access. It will show the next 7 days of events.
-
-If you change `manifest.json`, reload the extension. Calendar access is read-only; the assistant cannot create or edit events in this version.
-
-## Theme and voice
-JARVIS uses a blue glass theme; FRIDAY uses a violet glass theme. Voice choice is best effort using voices installed in Chrome/Windows. Exact gender/accents depend on available system voices.
+## Important limits
+- Wake-word detection uses the browser Web Speech API; keep the tab open and microphone permission enabled. It is not an always-on Windows service.
+- Voice gender/accent is best-effort based on voices installed in Chrome/Windows.
+- Browser storage is local to that browser profile.
+- Arbitrary Windows desktop control and launch-at-startup require a separate desktop application.
+- Calendar access requires a configured Google OAuth client and user consent.
