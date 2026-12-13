@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b18"><title>STARK AI</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<header><div class="brand"><div class="reactor">✦</div><div><b>STARK AI</b><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div><div class="status"><i id="dot"></i><span id="status">SYSTEM STANDBY</span></div></header>
+<main><aside class="side"><div class="profile"><div class="orb" id="orb">J</div><div><b id="who">J.A.R.V.I.S.</b><small id="role">YOUR PERSONAL ASSISTANT</small></div></div>
+<label>ASSISTANT</label><div class="switch"><button id="jarvis" class="active">JARVIS</button><button id="friday">FRIDAY</button></div>
+<label>VOICE CONTROL</label><button class="wide primary" id="listen">🎙 Start listening</button><p class="hint">Say “Hey JARVIS” or “Hey FRIDAY”. Keep this tab open and allow microphone access.</p>
+<div class="row"><button id="stop" class="wide">Stop listening</button><button id="speak" class="wide">🔊 Test voice</button></div>
+<label>QUICK TOOLS</label><div class="tools"><button data-tool="time">🕒 Time</button><button data-tool="weather">🌤 Weather</button><button data-tool="briefing">☀ Briefing</button><button data-tool="timer">⏱ Timer</button><button data-tool="notes">📝 Notes</button><button data-tool="reminders">🔔 Reminders</button></div>
+<label>MEMORY BANK</label><textarea id="memory" placeholder="Things STARK should remember..."></textarea><button id="saveMemory" class="wide">Save memory</button>
+<label>CHROME CONNECTION</label><input id="extensionId" placeholder="Paste Chrome extension ID"/><button id="saveExtension" class="wide">Connect extension</button><button id="calendar" class="wide">📅 Google Calendar</button><div id="calendarEvents" class="calendarEvents"></div><div class="foot">STARK AI • ULTIMATE EDITION<br><small>Browser-based • Cloud-assisted</small></div></aside>
+<section class="workspace"><div class="hero"><div><span class="eyebrow">STARK INDUSTRIES / NEURAL INTERFACE</span><h1>At your service.</h1><p>Speak naturally. Think bigger. Control your browser.</p></div><div class="ring"><div class="ringcore">STARK<br><small>AI</small></div></div></div>
+<div class="metrics"><div><small>ASSISTANT</small><b id="metricAssistant">JARVIS</b></div><div><small>VOICE ENGINE</small><b id="voiceState">READY</b></div><div><small>LOCAL MEMORY</small><b id="memoryState">ACTIVE</b></div></div>
+<div class="chat" id="chat"><div class="message bot"><b>JARVIS</b><p>Good day. STARK AI systems are online. How may I assist you?</p></div></div>
+<form id="form"><input id="prompt" autocomplete="off" placeholder="Ask JARVIS or FRIDAY anything..." /><button class="send">SEND ➤</button></form>
+<div class="bottom"><span>Chrome controls require the STARK companion extension. Calendar requires Google OAuth setup.</span><button id="clear">Clear conversation</button></div></section></main></div><script src="app.js"></script></body></html>
