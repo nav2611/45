@@ -1,0 +1,1 @@
+async function send(action,args={}){let r=await chrome.runtime.sendMessage({type:"STARK_COMMAND",action,args});document.querySelector("p").textContent=r.message||"Done"}document.getElementById("next").onclick=()=>send("nextTab");document.getElementById("pause").onclick=()=>send("media",{command:"pause"});document.getElementById("play").onclick=()=>send("media",{command:"play"});
